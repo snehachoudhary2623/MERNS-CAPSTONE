@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayEase Hotel Management</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- React is used for the room cards only. The rest uses normal JavaScript. -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>StayEase Hotel</h1>
+      <p>Simple Hotel Management System</p>
+    </div>
+    <span class="tag">Admin Panel</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <h2>Welcome to StayEase</h2>
+        <p>Manage rooms and guest bookings in one place.</p>
+      </div>
+      <div class="date" id="todayDate"></div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card"><p>Total Rooms</p><h2 id="totalRooms">0</h2></div>
+      <div class="stat-card"><p>Available Rooms</p><h2 id="availableRooms">0</h2></div>
+      <div class="stat-card"><p>Total Bookings</p><h2 id="totalBookings">0</h2></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>Our Rooms</h2><p>Choose a room for your guest.</p></div>
+        <select id="roomFilter" aria-label="Filter rooms">
+          <option value="All">All Rooms</option>
+          <option value="Available">Available</option>
+          <option value="Booked">Booked</option>
+        </select>
+      </div>
+      <div id="room-root"></div>
+    </section>
+
+    <section class="panel">
+      <h2>New Booking</h2>
+      <p class="muted">Enter guest details to reserve a room.</p>
+      <form id="bookingForm" class="booking-form">
+        <label>Guest Name
+          <input type="text" id="guestName" placeholder="Enter guest name" required>
+        </label>
+        <label>Phone Number
+          <input type="tel" id="guestPhone" placeholder="Enter phone number" pattern="[0-9]{10}" required>
+        </label>
+        <label>Select Room
+          <select id="bookingRoom" required></select>
+        </label>
+        <label>Check-in Date
+          <input type="date" id="checkIn" required>
+        </label>
+        <label>Check-out Date
+          <input type="date" id="checkOut" required>
+        </label>
+        <button type="submit">Add Booking</button>
+      </form>
+      <p id="formMessage" class="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>Booking Details</h2><p>List of current guest bookings.</p></div>
+        <button class="secondary-btn" id="clearBookings" type="button">Clear All Bookings</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Guest</th><th>Phone</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Action</th></tr></thead>
+          <tbody id="bookingList"></tbody>
+        </table>
+      </div>
+      <p id="emptyMessage" class="muted">No bookings added yet.</p>
+    </section>
+  </main>
+
+  <footer>© 2026 StayEase Hotel · Student Project</footer>
+
+  <script src="script.js"></script>
+  <script type="text/babel" src="rooms.jsx"></script>
+</body>
+</html>
